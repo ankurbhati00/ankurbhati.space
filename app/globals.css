@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-subtle: var(--subtle);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-code-keyword: var(--code-keyword);
+  --color-code-string: var(--code-string);
+  --color-code-property: var(--code-property);
+  --color-code-number: var(--code-number);
+  --color-code-type: var(--code-type);
+
+  --shadow-card: 0 1px 2px rgb(20 16 10 / 0.04), 0 12px 32px -16px rgb(20 16 10 / 0.16);
+  --shadow-card-lg: 0 1px 2px rgb(20 16 10 / 0.05), 0 24px 48px -24px rgb(20 16 10 / 0.24);
+
+  --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  /* Warm off-white surfaces, near-black type, one restrained blue accent. */
+  --background: oklch(0.985 0.003 80);
+  --foreground: oklch(0.21 0.012 60);
+  --card: oklch(0.995 0.002 80);
+  --card-foreground: var(--foreground);
+  --subtle: oklch(0.965 0.004 80);
+  --muted: oklch(0.945 0.005 80);
+  --muted-foreground: oklch(0.5 0.012 60);
+  --border: oklch(0.9 0.006 80);
+  --input: var(--border);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --accent: oklch(0.5 0.15 262);
+  --accent-foreground: oklch(0.99 0 0);
+  --accent-soft: oklch(0.5 0.15 262 / 0.1);
+  --ring: var(--accent);
+  --success: oklch(0.52 0.13 155);
+  --success-soft: oklch(0.52 0.13 155 / 0.12);
+  --warning: oklch(0.6 0.13 65);
+  --warning-soft: oklch(0.6 0.13 65 / 0.14);
+
+  --code-keyword: oklch(0.5 0.16 305);
+  --code-string: oklch(0.5 0.11 150);
+  --code-property: oklch(0.42 0.1 245);
+  --code-number: oklch(0.55 0.15 45);
+  --code-type: oklch(0.5 0.1 200);
+}
+
+.dark {
+  /* Designed, not inverted: warm charcoal surfaces with lifted borders. */
+  --background: oklch(0.16 0.006 70);
+  --foreground: oklch(0.93 0.005 80);
+  --card: oklch(0.19 0.006 70);
+  --card-foreground: var(--foreground);
+  --subtle: oklch(0.21 0.006 70);
+  --muted: oklch(0.24 0.006 70);
+  --muted-foreground: oklch(0.68 0.01 70);
+  --border: oklch(0.28 0.007 70);
+  --input: var(--border);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --accent: oklch(0.77 0.11 262);
+  --accent-foreground: oklch(0.16 0.006 70);
+  --accent-soft: oklch(0.77 0.11 262 / 0.14);
+  --ring: var(--accent);
+  --success: oklch(0.75 0.13 155);
+  --success-soft: oklch(0.75 0.13 155 / 0.14);
+  --warning: oklch(0.8 0.12 75);
+  --warning-soft: oklch(0.8 0.12 75 / 0.14);
+
+  --code-keyword: oklch(0.78 0.12 305);
+  --code-string: oklch(0.78 0.11 150);
+  --code-property: oklch(0.8 0.08 245);
+  --code-number: oklch(0.8 0.12 60);
+  --code-type: oklch(0.8 0.08 200);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem; /* sticky navbar height */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility bg-dot-grid {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
