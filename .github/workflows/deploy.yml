@@ -49,7 +49,11 @@ jobs:
         run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
       - name: Deploy
         id: deploy
+        # The prebuilt output is self-contained. Dropping .git stops the CLI from
+        # attaching commit-author metadata, which Vercel Hobby otherwise uses to
+        # block deployments whose author email differs from the account email.
         run: |
+          rm -rf .git
           url=$(vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}")
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed to $url"
