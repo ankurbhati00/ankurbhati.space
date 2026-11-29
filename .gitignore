@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# npm is the package manager (package-lock.json); other lockfiles make
+# Vercel switch package managers and fail the CI build
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
