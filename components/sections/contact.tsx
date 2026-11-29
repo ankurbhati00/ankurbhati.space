@@ -1,70 +1,30 @@
-import { Mail } from "lucide-react";
-import { Container } from "@/components/container";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
-import { Reveal } from "@/components/motion/reveal";
+import { CopyEmailButton, EmailLink } from "@/components/email-actions";
 import { Section } from "@/components/section";
-import { SectionHeading } from "@/components/section-heading";
-import { CopyEmailButton } from "@/components/sections/copy-email-button";
-import { buttonVariants } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
+import { encodeEmail } from "@/lib/email";
+
+const actionClassName =
+  "rounded-sm underline decoration-1 underline-offset-4 transition-colors";
 
 export function Contact() {
-  const { profile, socialLinks } = portfolio;
-  const github = socialLinks.find((link) => link.id === "github");
-  const linkedin = socialLinks.find((link) => link.id === "linkedin");
+  const { profile } = portfolio;
+  const encoded = encodeEmail(profile.email);
 
   return (
-    <Section id="contact">
-      <Container className="max-w-3xl">
-        <Reveal>
-          <SectionHeading
-            id="contact"
-            index="06"
-            eyebrow="Contact"
-            align="center"
-            title={
-              <>
-                Have a project in mind?{" "}
-                <span className="block text-muted-foreground">
-                  {"Let's build something thoughtful."}
-                </span>
-              </>
-            }
-            description={profile.contactNote}
-          />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={`mailto:${profile.email}`} className={buttonVariants({ size: "lg" })}>
-              <Mail aria-hidden="true" />
-              Email me
-            </a>
-            {github ? (
-              <a
-                href={github.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: "outline", size: "lg" })}
-              >
-                <GitHubIcon aria-hidden="true" />
-                GitHub
-              </a>
-            ) : null}
-            {linkedin ? (
-              <a
-                href={linkedin.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: "outline", size: "lg" })}
-              >
-                <LinkedInIcon aria-hidden="true" />
-                LinkedIn
-              </a>
-            ) : null}
-          </div>
-          <div className="mt-8 flex justify-center">
-            <CopyEmailButton email={profile.email} />
-          </div>
-        </Reveal>
-      </Container>
+    <Section id="contact" title="Contact" delay={0.3}>
+      <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{profile.contactNote}</p>
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[0.9375rem]">
+        <EmailLink
+          encoded={encoded}
+          className={`${actionClassName} font-medium text-accent decoration-accent/40 hover:decoration-accent`}
+        >
+          Send an email
+        </EmailLink>
+        <CopyEmailButton
+          encoded={encoded}
+          className={`${actionClassName} cursor-pointer text-muted-foreground decoration-border hover:text-foreground hover:decoration-current`}
+        />
+      </div>
     </Section>
   );
 }

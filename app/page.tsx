@@ -1,21 +1,20 @@
-import { About } from "@/components/sections/about";
-import { Approach } from "@/components/sections/approach";
+import { Container } from "@/components/container";
 import { Contact } from "@/components/sections/contact";
+import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
-import { FeaturedProject } from "@/components/sections/featured-project";
-import { Hero } from "@/components/sections/hero";
+import { Intro } from "@/components/sections/intro";
+import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <About />
+    <Container className="pb-12">
+      <Intro />
       <Experience />
-      <FeaturedProject />
+      <Projects />
       <Skills />
-      <Approach />
+      <Education />
       <Contact />
-    </>
+    </Container>
   );
 }
