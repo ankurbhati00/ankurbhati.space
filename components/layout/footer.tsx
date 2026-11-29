@@ -5,9 +5,11 @@ import type { SocialLink } from "@/data/types";
 interface FooterProps {
   name: string;
   links: SocialLink[];
+  /** From `encodeEmail`. */
+  email: string;
 }
 
-export function Footer({ name, links }: FooterProps) {
+export function Footer({ name, links, email }: FooterProps) {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border">
@@ -15,7 +17,7 @@ export function Footer({ name, links }: FooterProps) {
         <p className="text-sm text-muted-foreground">
           © {year} {name}
         </p>
-        <SocialLinks links={links} variant="text" />
+        <SocialLinks links={links} email={email} variant="text" />
       </Container>
     </footer>
   );

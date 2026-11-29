@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+import { BackgroundGrid } from "@/components/background-grid";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { portfolio } from "@/data/portfolio";
+import { encodeEmail } from "@/lib/email";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -57,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={cn(GeistSans.variable, GeistMono.variable, "h-full")}
     >
       <body className="flex min-h-full flex-col">
+        <BackgroundGrid />
         <noscript>
           <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
@@ -73,11 +76,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             >
               Skip to content
             </a>
-            <Navbar name={profile.name} links={navLinks} />
+            <Navbar links={navLinks} />
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer name={profile.name} links={socialLinks} />
+            <Footer name={profile.name} links={socialLinks} email={encodeEmail(profile.email)} />
           </MotionProvider>
         </ThemeProvider>
       </body>

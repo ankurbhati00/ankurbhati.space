@@ -1,4 +1,13 @@
-export type SocialId = "github" | "linkedin" | "mail";
+export type SocialId = "github" | "linkedin";
+
+/**
+ * Stored in two parts so the full address never appears in the source or the
+ * page HTML; it is put together in the browser only when a visitor uses it.
+ */
+export interface EmailAddress {
+  user: string;
+  domain: string;
+}
 
 export interface SocialLink {
   id: SocialId;
@@ -16,49 +25,31 @@ export interface Profile {
   role: string;
   company: string;
   location: string;
-  email: string;
+  email: EmailAddress;
   /** Kept for completeness; not rendered by default. */
   phone: string;
   /** "YYYY-MM" of the first professional role. Drives the experience figure. */
   careerStart: string;
+  /** Shown as pills on the Open Graph image. */
   coreStack: string[];
-  /** Short status shown above the hero headline. */
-  status: string;
+  /** Used on the Open Graph image. */
   headline: string;
   intro: string;
-  about: string[];
   contactNote: string;
   /** Used for the SEO description. */
   summary: string;
 }
 
-export interface QuickFact {
-  label: string;
-  value: string;
-}
-
-export interface ProfessionalProject {
-  id: string;
-  name: string;
-  category: string;
-  summary: string;
-  contributions: string[];
-  technologies: string[];
-}
-
 export interface Experience {
   id: string;
   company: string;
-  companyShort: string;
   role: string;
-  location: string;
   /** "YYYY-MM" */
   startDate: string;
   /** "YYYY-MM", or null while ongoing. */
   endDate: string | null;
-  summary: string;
+  /** One line each; lead with what was built, end with the result. */
   highlights: string[];
-  projects: ProfessionalProject[];
 }
 
 export type ProjectLinkKind = "storefront" | "admin" | "storybook" | "github";
@@ -72,9 +63,8 @@ export interface ProjectLink {
 export interface PersonalProject {
   id: string;
   name: string;
-  tagline: string;
+  /** One sentence. */
   description: string;
-  highlights: string[];
   technologies: string[];
   links: ProjectLink[];
 }
@@ -88,36 +78,19 @@ export interface SkillGroup {
 export interface Education {
   degree: string;
   institution: string;
-  location: string;
-  /** "YYYY-MM" */
-  startDate: string;
-  /** "YYYY-MM" */
-  endDate: string;
-}
-
-export type ApproachIcon =
-  | "components"
-  | "server-state"
-  | "client-state"
-  | "rendering"
-  | "responsive"
-  | "monorepo";
-
-export interface ApproachItem {
-  id: string;
-  icon: ApproachIcon;
-  title: string;
-  description: string;
+  location?: string;
+  /** "YYYY-MM". Omit to show only the status (e.g. a degree in progress). */
+  startDate?: string;
+  /** "YYYY-MM", or null while in progress. */
+  endDate: string | null;
 }
 
 export interface Portfolio {
   profile: Profile;
   socialLinks: SocialLink[];
   navLinks: NavLink[];
-  quickFacts: QuickFact[];
   experience: Experience[];
   personalProjects: PersonalProject[];
   skills: SkillGroup[];
-  approach: ApproachItem[];
   education: Education[];
 }

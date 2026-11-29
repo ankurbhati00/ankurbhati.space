@@ -14,8 +14,3 @@ function resolveSiteUrl(): string {
 }
 
 export const siteUrl = resolveSiteUrl();
-
-/** "https://shalgam-app.vercel.app/" → "shalgam-app.vercel.app" */
-export function getHost(url: string): string {
-  return new URL(url).host;
-}

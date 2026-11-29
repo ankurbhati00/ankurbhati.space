@@ -26,14 +26,7 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
 
-  --color-code-keyword: var(--code-keyword);
-  --color-code-string: var(--code-string);
-  --color-code-property: var(--code-property);
-  --color-code-number: var(--code-number);
-  --color-code-type: var(--code-type);
 
-  --shadow-card: 0 1px 2px rgb(20 16 10 / 0.04), 0 12px 32px -16px rgb(20 16 10 / 0.16);
-  --shadow-card-lg: 0 1px 2px rgb(20 16 10 / 0.05), 0 24px 48px -24px rgb(20 16 10 / 0.24);
 
   --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -59,12 +52,6 @@
   --success-soft: oklch(0.52 0.13 155 / 0.12);
   --warning: oklch(0.6 0.13 65);
   --warning-soft: oklch(0.6 0.13 65 / 0.14);
-
-  --code-keyword: oklch(0.5 0.16 305);
-  --code-string: oklch(0.5 0.11 150);
-  --code-property: oklch(0.42 0.1 245);
-  --code-number: oklch(0.55 0.15 45);
-  --code-type: oklch(0.5 0.1 200);
 }
 
 .dark {
@@ -88,12 +75,6 @@
   --success-soft: oklch(0.75 0.13 155 / 0.14);
   --warning: oklch(0.8 0.12 75);
   --warning-soft: oklch(0.8 0.12 75 / 0.14);
-
-  --code-keyword: oklch(0.78 0.12 305);
-  --code-string: oklch(0.78 0.11 150);
-  --code-property: oklch(0.8 0.08 245);
-  --code-number: oklch(0.8 0.12 60);
-  --code-type: oklch(0.8 0.08 200);
 }
 
 @layer base {
@@ -103,7 +84,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem; /* sticky navbar height */
+    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -111,6 +92,13 @@
     @apply bg-background font-sans text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Avoid one-word last lines in short, wrapped copy. */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -137,7 +125,95 @@
   }
 }
 
-@utility bg-dot-grid {
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 24px 24px;
+/*
+ * Bounding box around the name in the intro: it drifts in and settles like an
+ * object tracker locking on. Reduced motion jumps straight to the end state.
+ */
+@keyframes detect-lock {
+  0% {
+    opacity: 0;
+    transform: translate(10px, -6px) scale(1.14);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-3px, 2px) scale(1.03);
+  }
+  75% {
+    transform: translate(1px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.detect-box {
+  animation: detect-lock 900ms var(--ease-out-quart) 350ms both;
+}
+
+/*
+ * Background: a faint static grid with a soft light drifting slowly behind
+ * it. The light is a self-fading radial gradient moved only by transform, so
+ * it needs no mask and stays on the compositor.
+ */
+.grid-lines {
+  --grid-size: 56px;
+  /* How much of the border colour the lines use; light mode needs less. */
+  --grid-strength: 45%;
+  --grid-line: color-mix(in oklch, var(--border) var(--grid-strength), transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 100%);
+}
+
+.dark .grid-lines {
+  --grid-strength: 65%;
+}
+
+.grid-glow {
+  --glow-radius: 22rem;
+  --glow-strength: 9%;
+  width: calc(var(--glow-radius) * 2);
+  height: calc(var(--glow-radius) * 2);
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in oklch, var(--accent) var(--glow-strength), transparent) 0%,
+    color-mix(in oklch, var(--accent) calc(var(--glow-strength) / 2), transparent) 45%,
+    transparent 100%
+  );
+  animation: grid-glow 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dark .grid-glow {
+  --glow-strength: 12%;
+}
+
+/* The light's centre visits three points in the upper part of the viewport. */
+@keyframes grid-glow {
+  0%,
+  100% {
+    transform: translate(calc(20vw - var(--glow-radius)), calc(15vh - var(--glow-radius)));
+  }
+  33% {
+    transform: translate(calc(72vw - var(--glow-radius)), calc(22vh - var(--glow-radius)));
+  }
+  66% {
+    transform: translate(calc(45vw - var(--glow-radius)), calc(50vh - var(--glow-radius)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detect-box {
+    animation: none;
+  }
+
+  /* Keep the light, but hold it still at its starting point. */
+  .grid-glow {
+    animation: none;
+    transform: translate(calc(20vw - var(--glow-radius)), calc(15vh - var(--glow-radius)));
+  }
 }

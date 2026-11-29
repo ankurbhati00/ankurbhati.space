@@ -4,8 +4,6 @@ const MONTH_YEAR = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-const MONTHS_PER_HALF_YEAR = 6;
-
 /** Parses "YYYY-MM" or "YYYY-MM-DD" as a UTC date. */
 export function parseIsoDate(value: string): Date {
   const [year, month = "1", day = "1"] = value.split("-");
@@ -17,28 +15,29 @@ export function formatMonthYear(value: string): string {
 }
 
 export function formatDateRange(start: string, end: string | null): string {
-  return `${formatMonthYear(start)} — ${end ? formatMonthYear(end) : "Present"}`;
+  return `${formatMonthYear(start)} – ${end ? formatMonthYear(end) : "Present"}`;
 }
 
 export function formatYearRange(start: string, end: string | null): string {
   const startYear = parseIsoDate(start).getUTCFullYear();
   const endYear = end ? parseIsoDate(end).getUTCFullYear() : "Present";
-  return `${startYear} — ${endYear}`;
+  return `${startYear} – ${endYear}`;
 }
 
 /**
- * Years of experience since `start`, floored to the nearest half year so the
- * figure is never rounded up (32 months → 2.5).
+ * Years of experience since `start`, rounded to the nearest whole year
+ * (34 months → 3), with a minimum of 1.
  */
 export function getExperienceYears(start: string, now: Date = new Date()): number {
   const startDate = parseIsoDate(start);
   const months =
     (now.getUTCFullYear() - startDate.getUTCFullYear()) * 12 +
     (now.getUTCMonth() - startDate.getUTCMonth());
-  return Math.floor(months / MONTHS_PER_HALF_YEAR) / 2;
+  return Math.max(1, Math.round(months / 12));
 }
 
-/** "2.5+ years", "3+ years", … */
+/** "~3 years", "~4 years", … */
 export function formatExperienceLabel(start: string, now?: Date): string {
-  return `${getExperienceYears(start, now)}+ years`;
+  const years = getExperienceYears(start, now);
+  return `~${years} ${years === 1 ? "year" : "years"}`;
 }

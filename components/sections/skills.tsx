@@ -1,31 +1,17 @@
-import { Container } from "@/components/container";
-import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/section";
-import { SectionHeading } from "@/components/section-heading";
-import { SkillGroup } from "@/components/sections/skill-group";
 import { portfolio } from "@/data/portfolio";
 
 export function Skills() {
   return (
-    <Section id="skills">
-      <Container>
-        <Reveal>
-          <SectionHeading
-            id="skills"
-            index="04"
-            eyebrow="Skills"
-            title="Tools I work with."
-            description="The languages, frameworks and libraries I use day to day, grouped by where they sit in the stack."
-          />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {portfolio.skills.map((group) => (
-              <SkillGroup key={group.id} group={group} />
-            ))}
+    <Section id="skills" title="Skills" delay={0.18}>
+      <dl className="space-y-3 text-[0.9375rem] sm:space-y-1.5">
+        {portfolio.skills.map((group) => (
+          <div key={group.id} className="grid sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
+            <dt className="leading-6 font-medium">{group.label}</dt>
+            <dd className="leading-6 text-muted-foreground">{group.skills.join(", ")}</dd>
           </div>
-        </Reveal>
-      </Container>
+        ))}
+      </dl>
     </Section>
   );
 }

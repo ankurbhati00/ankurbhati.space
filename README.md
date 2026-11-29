@@ -13,9 +13,11 @@ Open http://localhost:3000.
 
 ## Updating content
 
-Everything on the site is driven by [`data/portfolio.ts`](data/portfolio.ts): profile, social links, navigation, experience, professional projects, the featured personal project, skills, engineering approach and education. The types live in [`data/types.ts`](data/types.ts). The UI components only read from this file, so a resume update rarely touches a component.
+Everything on the site is driven by [`data/portfolio.ts`](data/portfolio.ts): profile, social links, navigation, experience, projects, skills and education. The types live in [`data/types.ts`](data/types.ts). The UI components only read from this file, so a resume update rarely touches a component.
 
-The "years of experience" figure is computed from `careerStart` at build time and floored to the nearest half year, so it never overstates.
+The layout is deliberately minimal: one reading column, one line per experience highlight and one sentence per project. Keep new content to that length.
+
+The "years of experience" figure is computed from `careerStart` at build time and rounded to the nearest whole year (shown as "~3 years").
 
 ## Deployment
 
@@ -39,9 +41,7 @@ npm start
 
 ```
 app/          routes, layout, metadata, Open Graph image
-components/   layout, sections, motion helpers, ui primitives
+components/   layout, sections, motion helper, shared primitives
 data/         portfolio content and types
-hooks/        client hooks
 lib/          small utilities (dates, site URL, class merging)
-public/       static assets
 ```
