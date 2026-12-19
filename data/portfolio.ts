@@ -29,9 +29,9 @@ const profile: Profile = {
   careerStart: CAREER_START,
   coreStack: ["React", "Next.js", "TypeScript"],
   headline: "Building real-time frontends for AI video analytics.",
-  intro: `I've spent ${experienceLabel} building real-time, scalable interfaces with React, Next.js and TypeScript. Today I work on Ikshana, an AI video analytics platform, across its web app, monorepo and Android client.`,
+  intro: `I've spent ${experienceLabel} building real-time, scalable interfaces with React, Next.js and TypeScript. Today I work on Ikshana, an AI video analytics platform, across its web apps, shared monorepo and SSO.`,
   contactNote: "Have a role or a project in mind? Email is the fastest way to reach me.",
-  summary: `Ankur Bhati is a frontend developer in Gurugram, India with ${experienceLabel} of experience building scalable React 19, Next.js and TypeScript applications, including real-time WebRTC video interfaces, centralized SSO and manifest-driven RBAC routing for the Ikshana AI video analytics platform at Intozi Tech.`,
+  summary: `Ankur Bhati is a frontend developer in Gurugram, India with ${experienceLabel} of experience building scalable web and monorepo applications with React 19, Next.js and TypeScript, including real-time video interfaces, centralized SSO, manifest-driven RBAC routing and reusable UI design systems for the Ikshana AI video analytics platform at Intozi Tech.`,
 };
 
 const socialLinks: SocialLink[] = [
@@ -58,11 +58,10 @@ const experience: Experience[] = [
     startDate: CAREER_START,
     endDate: null,
     highlights: [
-      "Built a WebRTC stream manager that shares camera sessions across a tab, cutting duplicate connections by ~65% and making re-opens near-instant.",
-      "Led the team's incremental JavaScript-to-TypeScript migration of a 175K-line React 19 codebase, with Zod validation and CI checks, reducing type bugs reaching QA by ~40%.",
-      "Set up a Turborepo of 4 apps and 6 shared packages with centralized SSO, taking new-app auth from ~3 days to under 2 hours.",
-      "Rebuilt routing as manifest-driven RBAC and license gating across 8 sections and 49 screens.",
-      "Built the Android app with Expo and React Native, with live WebRTC feeds and push alerts that cut operator response time by ~50%.",
+      "Built a runtime component injection system that compiles cloud-hosted JSX with Babel and mounts it into predefined app slots, gated by license key with zero cross-client leakage, cutting rollouts from ~2 days to under 15 minutes.",
+      "Led an incremental JavaScript-to-TypeScript migration of a 175K-line React 19 codebase, with strict compiler rules, Zod runtime validation, shared domain types and CI checks, reducing type and null-access bugs reaching QA by ~40%.",
+      "Built the Ikshana Cloud Turborepo (4 apps, 6 shared packages) and a centralized SSO service and auth provider with redirect/popup login and token refresh, used across 3 apps, taking new-app auth from ~3 days to under 2 hours.",
+      "Rebuilt routing as manifest-driven RBAC and license gating across 8 sections and 49 screens, and led the React 19, Tailwind v4 and design-token migrations.",
     ],
   },
 ];
@@ -110,22 +109,22 @@ const skills: SkillGroup[] = [
   {
     id: "frontend",
     label: "Frontend",
-    skills: ["TypeScript", "React 19", "Next.js", "React Native", "Expo"],
+    skills: ["TypeScript", "JavaScript", "React 19", "Next.js", "React Native"],
   },
   {
     id: "state",
     label: "State & data",
-    skills: ["TanStack Query", "Zustand", "Redux Toolkit", "WebRTC", "WebSockets"],
+    skills: ["TanStack Query", "Zustand", "Redux Toolkit", "WebSockets", "SSO / OAuth2 / JWT"],
   },
   {
     id: "ui",
     label: "UI",
-    skills: ["Tailwind CSS", "shadcn/ui", "Storybook", "React Flow", "ECharts"],
+    skills: ["Tailwind CSS v4", "shadcn/ui", "Storybook", "React Flow", "ECharts"],
   },
   {
     id: "tooling",
     label: "Tooling",
-    skills: ["Turborepo", "Vitest", "Vite", "Docker", "CI/CD"],
+    skills: ["Turborepo", "Vitest", "Vite", "Babel", "Docker", "CI/CD"],
   },
 ];
 
