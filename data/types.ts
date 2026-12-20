@@ -52,7 +52,7 @@ export interface Experience {
   highlights: string[];
 }
 
-export type ProjectLinkKind = "storefront" | "admin" | "storybook" | "github";
+export type ProjectLinkKind = "demo" | "github";
 
 export interface ProjectLink {
   kind: ProjectLinkKind;
